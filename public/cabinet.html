@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Личный кабинет — СМК «РЕСО-МЕД»</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Панель версии для слабовидящих -->
+  <div class="bvi-panel" id="bviPanel" aria-label="Настройки для слабовидящих">
+    <div class="container">
+      <div class="bvi-panel-inner">
+        <div class="bvi-controls">
+          <span>Размер шрифта:</span>
+          <button type="button" class="bvi-btn" id="bviFontDec">A−</button>
+          <button type="button" class="bvi-btn" id="bviFontInc">A+</button>
+          <span style="margin-left: 8px;">Цветовая схема:</span>
+          <button type="button" class="bvi-btn active" data-bvi-theme="default">Обычная</button>
+          <button type="button" class="bvi-btn" data-bvi-theme="bw">Ч/Б</button>
+          <button type="button" class="bvi-btn" data-bvi-theme="blue">Синяя</button>
+        </div>
+        <button type="button" class="bvi-btn" id="bviCloseBtn">Обычная версия сайта</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Выдвижная строка поиска -->
+  <div class="top-search-panel" id="topSearchPanel">
+    <div class="container">
+      <form class="top-search-form" id="topSearchForm">
+        <input type="text" class="top-search-input" id="topSearchInput" placeholder="поиск по сайту" />
+        <button type="submit" class="top-search-submit">Найти</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-accessibility-bar">
+        <button type="button" class="accessibility-btn" id="accessibilityToggle">
+          <svg width="22" height="14" viewBox="0 0 24 16" fill="none" aria-hidden="true">
+            <path d="M12 1C6.5 1 2 5.4 0.8 8C2 10.6 6.5 15 12 15C17.5 15 22 10.6 23.2 8C22 5.4 17.5 1 12 1Z" stroke="#00935f" stroke-width="1.8"/>
+            <circle cx="12" cy="8" r="3.4" stroke="#00935f" stroke-width="1.8"/>
+            <circle cx="12" cy="8" r="1.3" fill="#00935f"/>
+          </svg>
+          <span>Версия для слабовидящих</span>
+        </button>
+      </div>
+
+      <div class="header-top-brand-row">
+        <a href="/" class="brand-logo" aria-label="СМК РЕСО-МЕД">
+          <svg width="50" height="50" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+            <path d="M28 5C19.5 5 16 11 16 16H11C7.5 16 5 19.5 5 28C5 36.5 7.5 40 16 40H16C16 45 19.5 51 28 51C36.5 51 40 45 40 40C48.5 40 51 36.5 51 28C51 19.5 48.5 16 40 16C40 11 36.5 5 28 5Z" stroke="#00935f" stroke-width="4.2" stroke-linejoin="round"/>
+            <path d="M28 12V44M12 28H44" stroke="#00935f" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="28" cy="28" r="6" fill="#ffffff" stroke="#00935f" stroke-width="3.5"/>
+          </svg>
+          <span class="brand-logo-text">
+            <span class="brand-subtitle-top">Страховая медицинская компания</span>
+            <span class="brand-title">РЕСО-МЕД</span>
+            <span class="brand-subtitle-bottom">официальный сайт</span>
+          </span>
+        </a>
+
+        <button type="button" class="hamburger-btn" id="hamburgerToggle" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="header-sub-row">
+        <div class="header-phones">
+          <div class="phone-hotline">
+            <a href="tel:88002009204" class="phone-number">8 800 200-92-04</a>
+            <span class="phone-sublabel">Бесплатно и круглосуточно</span>
+          </div>
+          <a href="tel:*208" class="phone-short" title="Короткий номер с мобильного">
+            <span class="phone-short-code">*208</span>
+            <span class="phone-short-sub">Мобильный</span>
+          </a>
+        </div>
+
+        <div class="header-utility-links">
+          <div class="header-dropdown-wrap">
+            <a href="#" class="header-region-link" id="regionDropdownToggle">Пермский край <span class="caret">▼</span></a>
+            <div class="header-submenu" id="regionSubmenu">
+              <ul>
+                <li><a href="#" data-mock-link="Алтайский край">Алтайский край</a></li>
+                <li><a href="#" data-mock-link="г. Москва">г. Москва</a></li>
+                <li><a href="#" data-mock-link="Московская область">Московская область</a></li>
+                <li><a href="#" class="selected-region" data-mock-link="Пермский край">Пермский край</a></li>
+                <li><a href="#" data-mock-link="Республика Башкортостан">Республика Башкортостан</a></li>
+                <li><a href="#" data-mock-link="г. Санкт-Петербург">г. Санкт-Петербург</a></li>
+                <li><a href="#" data-mock-link="Челябинская область">Челябинская область</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <a href="#" class="header-utility-link" data-mock-link="Офисы">Офисы</a>
+
+          <div class="header-dropdown-wrap">
+            <a href="#" class="header-utility-link" id="aboutDropdownToggle">О компании</a>
+            <div class="header-submenu right-aligned" id="aboutSubmenu">
+              <ul>
+                <li><a href="#" data-mock-link="Общая информация">Общая информация</a></li>
+                <li><a href="#" data-mock-link="Документы компании">Документы компании</a></li>
+                <li><a href="#" data-mock-link="Показатели деятельности">Показатели деятельности</a></li>
+                <li><a href="#" data-mock-link="Отчётность">Отчётность</a></li>
+                <li><a href="#" data-mock-link="Вакансии">Вакансии</a></li>
+                <li><a href="#" data-mock-link="Отзывы">Отзывы</a></li>
+                <li><a href="#" data-mock-link="Новости">Новости</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mega-drawer" id="megaDrawer">
+      <div class="container">
+        <div class="mega-drawer-grid">
+          <div class="mega-col">
+            <h4>Полис ОМС</h4>
+            <ul>
+              <li><a href="#" data-mock-link="Программа лояльности">Программа лояльности</a></li>
+              <li><a href="#" data-mock-link="Онлайн заявка на полис ОМС">Онлайн заявка на полис ОМС</a></li>
+              <li><a href="#" data-mock-link="Проверка полиса ОМС">Проверка полиса ОМС</a></li>
+              <li><a href="#" data-mock-link="Полис ОМС на ЕПГУ">Полис ОМС на ЕПГУ</a></li>
+              <li><a href="#" data-mock-link="Порядок обжалования">Порядок обжалования</a></li>
+              <li><a href="#" data-mock-link="Вопросы и ответы">Вопросы и ответы</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h4>Медицинская помощь</h4>
+            <ul>
+              <li><a href="#" data-mock-link="Диспансеризация">Диспансеризация</a></li>
+              <li><a href="#" data-mock-link="Виды медицинской помощи">Виды медицинской помощи</a></li>
+              <li><a href="#" data-mock-link="Медицинские организации в системе ОМС">Медицинские организации в системе ОМС</a></li>
+              <li><a href="#" data-mock-link="Выбор медицинской организации и врача">Выбор медицинской организации и врача</a></li>
+            </ul>
+          </div>
+          <div class="mega-col">
+            <h4>Защита прав застрахованных</h4>
+            <ul>
+              <li><a href="#" data-mock-link="Защита прав получателей страховых услуг">Защита прав получателей страховых услуг</a></li>
+              <li><a href="#" data-mock-link="Законодательство">Законодательство</a></li>
+              <li><a href="#" data-mock-link="Представители СМО и реестр СМО">Представители СМО и реестр СМО</a></li>
+              <li><a href="#" data-mock-link="Права и обязанности застрахованных лиц">Права и обязанности застрахованных лиц</a></li>
+              <li><a href="#" data-mock-link="Виды нарушений прав застрахованных">Виды нарушений прав застрахованных</a></li>
+              <li><a href="/cabinet.html">Личный кабинет застрахованного</a></li>
+              <li><a href="/">Подать жалобу</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="top-nav-bar" aria-label="Основное меню">
+      <div class="container">
+        <div class="top-nav-inner">
+          <ul class="top-nav-list">
+            <li><a href="#" class="top-nav-link" data-mock-link="Как оформить полис">Как оформить полис</a></li>
+            <li><a href="#" class="top-nav-link" data-mock-link="Онлайн заявка на полис">Онлайн заявка на полис</a></li>
+            <li><a href="#" class="top-nav-link" data-mock-link="Скачать выписку о полисе">Скачать выписку о полисе</a></li>
+            <li><a href="#" class="top-nav-link" data-mock-link="Направить обращение">Направить обращение</a></li>
+            <li><a href="/" class="top-nav-link">Подать жалобу</a></li>
+          </ul>
+          <button type="button" class="top-search-btn" id="searchToggleBtn" aria-label="Поиск по сайту">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="page-main">
+    <div class="container">
+      <h1 class="page-title-centered">Личный кабинет застрахованного</h1>
+
+      <div class="page-toolbar">
+        <p class="page-toolbar-subtitle">
+          Просмотр поданных обращений (жалоб) и актуальных статусов рассмотрения в СМК «РЕСО-МЕД»
+        </p>
+        <div class="page-toolbar-actions">
+          <a href="/" class="btn btn-outline btn-sm">Подать жалобу</a>
+          <a href="/register.html" class="btn btn-outline btn-sm">Регистрация клиента</a>
+          <a href="/admin.html" class="btn btn-outline btn-sm">Вход для администратора</a>
+        </div>
+      </div>
+
+      <!-- Блок входа (показывается неавторизованному пользователю) -->
+      <div id="cabinetAuthView" class="form-card auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab-btn active" id="tabLoginBtn" data-auth-tab="login">Вход по полису ОМС</button>
+          <button type="button" class="auth-tab-btn" id="tabActivateBtn" data-auth-tab="activate">Активация доступа (если нет пароля)</button>
+        </div>
+
+        <div id="cabinetAuthAlert" class="form-alert" role="alert"></div>
+
+        <!-- Форма обычного входа -->
+        <form id="clientLoginForm" novalidate>
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label class="form-label" for="loginPolicy">Номер полиса ОМС (16 цифр)<span class="required-star">*</span></label>
+            <input
+              type="text"
+              id="loginPolicy"
+              class="form-control"
+              inputmode="numeric"
+              maxlength="19"
+              placeholder="0000 0000 0000 0000"
+              required
+            />
+          </div>
+
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label" for="loginPassword">Пароль от личного кабинета<span class="required-star">*</span></label>
+            <input
+              type="password"
+              id="loginPassword"
+              class="form-control"
+              placeholder="Введите пароль"
+              required
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="clientLoginSubmitBtn" class="btn btn-primary">Войти в личный кабинет</button>
+            <a href="/register.html" class="btn btn-outline">Зарегистрироваться</a>
+          </div>
+        </form>
+
+        <!-- Форма первичной активации пароля -->
+        <form id="clientActivateForm" style="display: none;" novalidate>
+          <div class="law-notice" style="margin-bottom: 16px;">
+            Если вы регистрировались в системе ранее и ещё не задавали пароль, подтвердите фамилию и e-mail, чтобы установить пароль для входа.
+          </div>
+
+          <div class="form-group" style="margin-bottom: 14px;">
+            <label class="form-label" for="actPolicy">Номер полиса ОМС (16 цифр)<span class="required-star">*</span></label>
+            <input type="text" id="actPolicy" class="form-control" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label" for="actLastName">Фамилия<span class="required-star">*</span></label>
+              <input type="text" id="actLastName" class="form-control" placeholder="Иванов" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="actEmail">Электронная почта<span class="required-star">*</span></label>
+              <input type="email" id="actEmail" class="form-control" placeholder="ivanov@mail.ru" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 20px;">
+            <label class="form-label" for="actPassword">Новый пароль (не менее 6 символов)<span class="required-star">*</span></label>
+            <input type="password" id="actPassword" class="form-control" minlength="6" placeholder="Придумайте пароль" required />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="clientActivateSubmitBtn" class="btn btn-primary">Установить пароль и войти</button>
+          </div>
+        </form>
+
+        <div class="demo-hint-box">
+          <strong>Демо-доступ (тестовый клиент из базы):</strong><br />
+          Полис ОМС: <code>5900 0000 0000 0001</code> (Иванов Пётр Сергеевич) &nbsp;|&nbsp; Пароль: <code>Demo1234</code>
+        </div>
+      </div>
+
+      <!-- Блок личного кабинета авторизованного клиента -->
+      <div id="cabinetDashboardView" style="display: none;">
+        <div class="cabinet-header-card">
+          <div>
+            <h2 class="cabinet-user-name" id="cabClientName">—</h2>
+            <div class="cabinet-user-meta" id="cabClientMeta"></div>
+          </div>
+          <div class="form-actions">
+            <a href="/" class="btn btn-primary btn-sm">+ Подать новую жалобу</a>
+            <button type="button" id="cabLogoutBtn" class="btn btn-secondary-dark btn-sm">Выйти</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="cabStatsGrid">
+          <div class="stat-card">
+            <div class="stat-value" id="cabStatTotal">0</div>
+            <div class="stat-label">Всего моих жалоб</div>
+          </div>
+          <div class="stat-card accent-new">
+            <div class="stat-value" id="cabStatNew">0</div>
+            <div class="stat-label">Зарегистрировано</div>
+          </div>
+          <div class="stat-card accent-work">
+            <div class="stat-value" id="cabStatWork">0</div>
+            <div class="stat-label">В работе / на экспертизе</div>
+          </div>
+          <div class="stat-card accent-done">
+            <div class="stat-value" id="cabStatDone">0</div>
+            <div class="stat-label">Рассмотрено</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="section-header" style="justify-content: space-between; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span class="section-badge">✓</span>
+              <h2 class="section-title">Мои обращения и жалобы</h2>
+            </div>
+            <button type="button" id="cabRefreshBtn" class="btn btn-outline btn-sm">Обновить статусы</button>
+          </div>
+
+          <div class="filter-toolbar two-cols">
+            <div class="form-group">
+              <label class="form-label" for="cabSearchInput">Поиск по номеру, медорганизации или категории</label>
+              <input type="text" id="cabSearchInput" class="form-control" placeholder="Например: RM-2026 или Поликлиника № 5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cabStatusFilter">Статус рассмотрения</label>
+              <select id="cabStatusFilter" class="form-control">
+                <option value="all">Все статусы</option>
+                <option value="Зарегистрировано">Зарегистрировано</option>
+                <option value="В работе">В работе</option>
+                <option value="На экспертизе">На экспертизе</option>
+                <option value="Требует уточнения">Требует уточнения</option>
+                <option value="Рассмотрено">Рассмотрено</option>
+                <option value="Отклонено">Отклонено</option>
+              </select>
+            </div>
+            <div>
+              <button type="button" id="cabApplyFilterBtn" class="btn btn-primary" style="height: 42px;">Показать</button>
+            </div>
+          </div>
+
+          <div id="cabDashboardAlert" class="form-alert" role="alert"></div>
+          <div id="cabAppealsList" class="appeals-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <section class="site-pre-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/" class="brand-logo">
+            <svg width="42" height="42" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+              <path d="M28 5C19.5 5 16 11 16 16H11C7.5 16 5 19.5 5 28C5 36.5 7.5 40 16 40H16C16 45 19.5 51 28 51C36.5 51 40 45 40 40C48.5 40 51 36.5 51 28C51 19.5 48.5 16 40 16C40 11 36.5 5 28 5Z" stroke="#00935f" stroke-width="4.2" stroke-linejoin="round"/>
+              <path d="M28 12V44M12 28H44" stroke="#00935f" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="28" cy="28" r="6" fill="#ececed" stroke="#00935f" stroke-width="3.5"/>
+            </svg>
+            <span class="brand-logo-text">
+              <span class="brand-subtitle-top">Страховая медицинская компания</span>
+              <span class="brand-title" style="font-size: 24px;">РЕСО-МЕД</span>
+              <span class="brand-subtitle-bottom">официальный сайт</span>
+            </span>
+          </a>
+          <p class="footer-slogan">Мы заинте<strong>РЕСО</strong>ваны в вашем здоровье!</p>
+        </div>
+
+        <div class="footer-right-cols">
+          <div class="footer-info-block">
+            <div class="footer-info-title">Центральный офис Пермского филиала ООО «СМК РЕСО-Мед»:</div>
+            <div>614000, Пермский край, г. Пермь, ул. М.Горького, 9</div>
+            <div>(Пн–Чт: 9.00 – 18.00, Пт: 9.00 – 17.00)</div>
+          </div>
+
+          <div class="footer-info-block">
+            <div class="footer-info-title">Горячая линия по защите прав застрахованных:</div>
+            <div>8 800 200-92-04 (круглосуточно, бесплатно)</div>
+            <div>Отдел защиты прав застрахованных: +7 (342) 211-15-22 доб. 1630</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-row">
+        <div>
+          <div>©2026. ООО СМК РЕСО-МЕД</div>
+          <div>Лицензия ОС № 0879-01</div>
+        </div>
+        <div class="footer-links">
+          <a href="/">Подать жалобу</a>
+          <a href="/cabinet.html">Личный кабинет</a>
+          <a href="/admin.html">Вход для сотрудников</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/cabinet.js"></script>
+</body>
+</html>
