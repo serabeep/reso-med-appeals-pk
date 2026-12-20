@@ -1,20 +1,21 @@
--- Схема базы данных для веб-приложения СМК «РЕСО-мед»
--- Совместима с MySQL 5.7+ / MySQL 8.0+ (включая облачные сервисы, например filess.io)
+-- Схема базы данных для сервиса обращений СМК «РЕСО-мед» (Пермский филиал)
+-- Совместима с MySQL 5.7+ / MySQL 8.0+ (InnoDB, utf8mb4)
 
 -- 1. Таблица «Зарегистрированные клиенты»
 CREATE TABLE IF NOT EXISTS registered_clients (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  last_name VARCHAR(100) NOT NULL COMMENT 'Фамилия клиента',
-  first_name VARCHAR(100) NOT NULL COMMENT 'Имя клиента',
-  middle_name VARCHAR(100) NULL COMMENT 'Отчество клиента',
+  last_name VARCHAR(100) NOT NULL COMMENT 'Фамилия застрахованного',
+  first_name VARCHAR(100) NOT NULL COMMENT 'Имя застрахованного',
+  middle_name VARCHAR(100) NULL COMMENT 'Отчество застрахованного',
   birth_date DATE NULL COMMENT 'Дата рождения',
   phone VARCHAR(30) NOT NULL COMMENT 'Контактный телефон',
   email VARCHAR(150) NOT NULL COMMENT 'Электронная почта',
-  oms_policy VARCHAR(16) NOT NULL UNIQUE COMMENT 'Номер полиса ОМС (16 цифр без пробелов)',
+  oms_policy VARCHAR(16) NOT NULL UNIQUE COMMENT 'Номер полиса ОМС (16 цифр)',
   region VARCHAR(150) NULL COMMENT 'Субъект РФ',
   registration_address VARCHAR(255) NULL COMMENT 'Адрес регистрации',
   password_hash VARCHAR(255) NULL COMMENT 'Хэш пароля для личного кабинета (scrypt)',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата регистрации в базе'
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата добавления записи',
+  INDEX idx_clients_region (region)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 2. Таблица «Обращения клиентов»
@@ -45,8 +46,10 @@ CREATE TABLE IF NOT EXISTS client_appeals (
   admin_comment TEXT NULL COMMENT 'Комментарий / решение администратора',
   reviewed_by VARCHAR(150) NULL COMMENT 'Сотрудник, обработавший обращение',
   reviewed_at DATETIME NULL COMMENT 'Дата и время обработки обращения',
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата и время подачи обращения',
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Дата последнего обновления',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата подачи обращения',
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Дата обновления',
+  INDEX idx_appeals_policy_status (oms_policy, status),
+  INDEX idx_appeals_created_at (created_at),
   CONSTRAINT fk_appeals_client
     FOREIGN KEY (client_id) REFERENCES registered_clients(id)
     ON DELETE RESTRICT ON UPDATE CASCADE
@@ -62,12 +65,12 @@ CREATE TABLE IF NOT EXISTS staff_admins (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата создания учётной записи'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 4. Тестовые записи зарегистрированных клиентов
+-- 4. Стартовый набор тестовых клиентов
 INSERT IGNORE INTO registered_clients
   (last_name, first_name, middle_name, birth_date, phone, email, oms_policy, region, registration_address)
 VALUES
-  ('Иванов', 'Пётр', 'Сергеевич', '1988-04-12', '+7 (912) 345-67-89', 'ivanov@mail.ru', '5900000000000001', 'Пермский край', 'г. Пермь, ул. Ленина, д. 1, кв. 2'),
-  ('Смирнова', 'Анна', 'Александровна', '1994-09-23', '+7 (902) 811-22-33', 'smirnova.aa@yandex.ru', '5900000000000002', 'Пермский край', 'г. Пермь, ул. Мира, д. 45, кв. 18'),
-  ('Кузнецов', 'Дмитрий', 'Викторович', '1979-11-05', '+7 (950) 444-55-66', 'kuznetsov79@mail.ru', '5900000000000003', 'Пермский край', 'г. Березники, ул. Пятилетки, д. 12, кв. 7'),
-  ('Соколова', 'Елена', 'Игоревна', '1991-02-18', '+7 (919) 700-80-90', 'sokolova.ei@gmail.com', '5900000000000004', 'Свердловская область', 'г. Екатеринбург, пр. Космонавтов, д. 31, кв. 104'),
-  ('Попов', 'Алексей', 'Николаевич', '1985-07-30', '+7 (922) 123-45-67', 'popov.an@bk.ru', '5900000000000005', 'Пермский край', 'г. Пермь, Комсомольский проспект, д. 60, кв. 15');
+  ('Морозов', 'Андрей', 'Павлович', '1987-03-14', '+7 (912) 501-11-22', 'morozov.ap@mail.ru', '5901000000000001', 'Пермский край', 'г. Пермь, ул. Екатерининская, д. 75, кв. 14'),
+  ('Волкова', 'Мария', 'Сергеевна', '1993-08-19', '+7 (902) 602-22-33', 'volkova.ms@yandex.ru', '5901000000000002', 'Пермский край', 'г. Пермь, ул. Пушкина, д. 84, кв. 9'),
+  ('Новиков', 'Игорь', 'Олегович', '1981-12-02', '+7 (950) 703-33-44', 'novikov.io@bk.ru', '5901000000000003', 'Пермский край', 'г. Кунгур, ул. Ленина, д. 41, кв. 3'),
+  ('Лебедева', 'Ольга', 'Николаевна', '1990-06-27', '+7 (919) 804-44-55', 'lebedeva.on@gmail.com', '5901000000000004', 'Свердловская область', 'г. Екатеринбург, ул. Малышева, д. 53, кв. 22'),
+  ('Фёдоров', 'Максим', 'Дмитриевич', '1986-10-09', '+7 (922) 905-55-66', 'fedorov.md@mail.ru', '5901000000000005', 'Пермский край', 'г. Пермь, ул. Революции, д. 16, кв. 40');
